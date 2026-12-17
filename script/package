@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Packages an extension the same way the Lathe registry CI does.
+# Usage: script/package [extension directory, default: the repository root]
+# Output: <directory>/dist/archive.tar.gz and <directory>/dist/manifest.json
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cd "${1:-.}"
+
+extension_cli="${EXTENSION_CLI:-zed-extension}"
+if ! command -v "$extension_cli" >/dev/null 2>&1; then
+  echo "zed-extension (from extension_cli) not found. Install it with:" >&2
+  echo "  cargo install --git https://github.com/paterschris/lathe --locked extension_cli" >&2
+  exit 1
+fi
+
+rm -rf dist
+mkdir -p dist
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+"$extension_cli" --source-dir "$PWD" --scratch-dir "$scratch" --output-dir "$PWD/dist"
+echo "packaged dist/archive.tar.gz"

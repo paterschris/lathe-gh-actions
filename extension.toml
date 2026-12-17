@@ -1,0 +1,22 @@
+id = "gh-actions"
+name = "GitHub Actions"
+version = "0.1.0"
+schema_version = 1
+authors = ["Chris Paterson <chris.r.paterson@gmail.com>"]
+description = "A panel showing GitHub Actions runs for the open repository, with their jobs and steps. Uses the gh CLI."
+repository = "https://github.com/paterschris/lathe-gh-actions"
+# Lathe-only keys go above the first [table].
+requires = ["lathe"]
+lathe_capabilities = ["ui:views", "ui:status", "ui:prompt", "tasks:spawn"]
+
+# gh does the GitHub calls with the user's existing `gh auth login`; git reads
+# the folder's origin remote and current branch.
+[[capabilities]]
+kind = "process:exec"
+command = "gh"
+args = ["**"]
+
+[[capabilities]]
+kind = "process:exec"
+command = "git"
+args = ["**"]
