@@ -91,13 +91,8 @@ runs re-fetch their jobs only while they're still going.
 
 ## Install for development
 
-Needs Lathe with extension API 0.2.0-alpha.5 (v1.30.0-beta or later), `gh` on
-your `PATH`, and the `wasm32-wasip2` Rust target. The colored icons and icon
-buttons need Lathe's `:tone` icon suffixes and icon-only buttons
-([paterschris/lathe#60](https://github.com/paterschris/lathe/pull/60)); on
-older builds those icons don't show. With several Lathe windows open, the
-status bar item stays per window with
-[paterschris/lathe#61](https://github.com/paterschris/lathe/pull/61).
+Needs Lathe 1.31.0-beta or 1.32.0 or later (extension API 0.2.0-alpha.6),
+`gh` on your `PATH`, and the `wasm32-wasip2` Rust target.
 
 1. Command palette: `lathe: install dev extension`, then pick this folder.
 2. Allow the permissions it asks for (`ui:views`, `ui:status`, `ui:prompt`,
